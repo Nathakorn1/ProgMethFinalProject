@@ -1,0 +1,124 @@
+@startuml
+class logic.BombMole {
++ <<Create>> BombMole()
++ String getImageName()
+}
+
+class logic.GameEngine {
+- Mole[] holes
+- int score
+- int timeLeft
+- boolean running
+- Random random
++ <<Create>> GameEngine()
++ void resetGame()
++ Mole spawnRandomMole(int)
++ int whackHole(int)
++ void tickSecond()
++ void setMoleAt(int,Mole)
++ Mole getMoleAt(int)
++ int getScore()
++ int getTimeLeft()
++ boolean isRunning()
++ void setRunning(boolean)
+}
+
+
+abstract class logic.Mole {
+- boolean visible
+# int baseScore
+- int showDurationMs
++ <<Create>> Mole(int,int)
++ void popUp()
++ void hide()
++ boolean isVisible()
++ int getShowDurationMs()
++ int onWhack()
++ {abstract}String getImageName()
+}
+
+
+class logic.RandomMole {
+- Random random
++ <<Create>> RandomMole()
++ int onWhack()
++ String getImageName()
+}
+
+
+class gui.GamePane {
+- {static} int GRID_SIZE
+- {static} int TOTAL_HOLES
+- GameEngine engine
+- Label scoreLabel
+- Label timeLabel
+- Label statusLabel
+- Button startButton
+- Button restartButton
+- StackPane[] holePanes
+- ImageView[] moleViews
+- StackPane[] vectorHolders
+- Label[] popupLabels
+- Map<String,Image> imageCache
+- AudioClip hitSound
+- AudioClip bombSound
+- AudioClip crackSound
+- Thread timerThread
+- Thread spawnerThread
++ <<Create>> GamePane()
+- void applyBackground()
+- Label createHudBadge(String,String)
+- StackPane createHolePane(int)
+- void handleHoleClick(int)
+- void renderHole(int,Mole)
+- Node createVectorSprite(String)
+- void showPopupText(int,String,Color)
+- void stopGameThreads()
+- void restartGame()
+- void startGame()
+- void onGameOver()
+- Image loadImage(String)
+- void loadSounds()
+- AudioClip loadAudioClip(String)
+- void playSound(AudioClip)
+}
+
+
+class logic.NormalMole {
++ <<Create>> NormalMole()
++ String getImageName()
+}
+
+interface logic.Whackable {
+~ int onWhack()
+}
+
+class application.Launcher {
++ {static} void main(String[])
+}
+
+class logic.HelmetMole {
+- boolean hasHelmet
++ <<Create>> HelmetMole()
++ void popUp()
++ int onWhack()
++ boolean hasHelmet()
++ String getImageName()
+}
+
+
+class application.Main {
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+
+logic.Mole <|-- logic.BombMole
+logic.Whackable <|.. logic.Mole
+logic.Mole <|-- logic.RandomMole
+gui.BorderPane <|-- gui.GamePane
+logic.Mole <|-- logic.NormalMole
+logic.Mole <|-- logic.HelmetMole
+javafx.application.Application <|-- application.Main
+@enduml
